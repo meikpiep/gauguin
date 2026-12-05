@@ -108,7 +108,9 @@ data class Game(
         gridHasBeenPlayed()
 
         clearLastModified()
-        undoManager.saveUndo(cell, false)
+        if (!cell.isCheated) {
+            undoManager.saveUndo(cell, false)
+        }
         cell.setUserValueExtern(number)
 
         if (applicationPreferences.removePencils()) {

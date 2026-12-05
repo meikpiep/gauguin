@@ -89,6 +89,65 @@ class GameTest :
                 cellToReveal.userValue shouldBe 2
             }
 
+            test("revealing a cell cannot be undone") {
+                val smallGrid =
+                    GridBuilder(2)
+                        .addCageSingle(2)
+                        .addCageSingle(1)
+                        .addCageSingle(1)
+                        .addCageSingle(2)
+                        .createGrid()
+                smallGrid.isActive = true
+
+                val cellToReveal = smallGrid.cells[0]
+
+                val game =
+                    Game(
+                        initalGrid = smallGrid,
+                        mockk(relaxed = true),
+                        mockk(relaxed = true),
+                        mockk(relaxed = true),
+                    )
+
+                game.revealCell(cellToReveal)
+
+                game.undoManager.undoPossibleState.value shouldBe false
+            }
+
+            test("undoing one step skips revealed cell") {
+                val smallGrid =
+                    GridBuilder(2)
+                        .addCageSingle(2)
+                        .addCageSingle(1)
+                        .addCageSingle(1)
+                        .addCageSingle(2)
+                        .createGrid()
+                smallGrid.isActive = true
+
+                val cellToReveal = smallGrid.cells[0]
+                val cellToEnterNumber = smallGrid.cells[1]
+
+                cellToReveal.value = 2
+                cellToEnterNumber.value = 1
+
+                val game =
+                    Game(
+                        initalGrid = smallGrid,
+                        mockk(relaxed = true),
+                        mockk(relaxed = true),
+                        mockk(relaxed = true),
+                    )
+
+                game.enterNumber(1, cellToEnterNumber)
+                game.revealCell(cellToReveal)
+
+                game.undoOneStep()
+
+                cellToReveal.isCheated shouldBe true
+                cellToReveal.userValue shouldBe 2
+                cellToEnterNumber.userValue shouldBe null
+            }
+
             test("entering a number in a revealed cell is not allowed") {
                 val smallGrid =
                     GridBuilder(2)
