@@ -89,6 +89,34 @@ class GameTest :
                 cellToReveal.userValue shouldBe 2
             }
 
+            test("entering a number in a revealed cell is not allowed") {
+                val smallGrid =
+                    GridBuilder(2)
+                        .addCageMultiply(2, GridCageType.ANGLE_RIGHT_BOTTOM)
+                        .addCageSingle(2)
+                        .createGrid()
+                smallGrid.isActive = true
+
+                val revealedCell = smallGrid.cells[0]
+
+                revealedCell.value = 2
+                revealedCell.userValue = 2
+                revealedCell.isCheated = true
+                smallGrid.selectedCell = revealedCell
+
+                val game =
+                    Game(
+                        initalGrid = smallGrid,
+                        mockk(),
+                        mockk(),
+                        mockk(),
+                    )
+
+                game.enterNumber(1, revealedCell)
+
+                revealedCell.userValue shouldBe 2
+            }
+
             test("fillSingleCagesInNewGrid fills userValues of single cages") {
                 val preferences =
                     mockk<ApplicationPreferences> {

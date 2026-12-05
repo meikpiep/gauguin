@@ -94,18 +94,25 @@ data class Game(
     ) {
         val cellToEnterNumber = cell ?: grid.selectedCell ?: return
 
-        if (!grid.isActive) {
+        if (!grid.isActive || cellToEnterNumber.isCheated) {
             return
         }
 
+        enterNumberCore(number, cellToEnterNumber)
+    }
+
+    private fun enterNumberCore(
+        number: Int,
+        cell: GridCell,
+    ) {
         gridHasBeenPlayed()
 
         clearLastModified()
-        undoManager.saveUndo(cellToEnterNumber, false)
-        cellToEnterNumber.setUserValueExtern(number)
+        undoManager.saveUndo(cell, false)
+        cell.setUserValueExtern(number)
 
         if (applicationPreferences.removePencils()) {
-            removePossibles(cellToEnterNumber)
+            removePossibles(cell)
         }
 
         if (grid.isSolved()) {
@@ -163,7 +170,7 @@ data class Game(
         cell.isCheated = true
 
         if (!cell.isUserValueCorrect) {
-            enterNumber(cell.value, cell)
+            enterNumberCore(cell.value, cell)
         }
     }
 
@@ -334,7 +341,7 @@ data class Game(
     fun solveAllMissingCells() {
         grid.cells.forEach {
             cellClicked(it)
-            enterNumber(it.value)
+            enterNumberCore(it.value, it)
         }
     }
 
