@@ -68,24 +68,24 @@
                     app:layout_constraintGuide_percent="0.5"/>
 
                 <TextView
-                    android:id="@+id/startedstat"
+                    android:id="@+id/playedstat"
                     style="@style/DisplayMediumAutoSizeText"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toTopOf="@id/startedgames"
+                    app:layout_constraintBottom_toTopOf="@id/playedgames"
                     app:layout_constraintVertical_bias="1.0"
                     android:gravity="bottom|center_horizontal"
                     />
 
                 <TextView
-                    android:id="@+id/startedgames"
+                    android:id="@+id/playedgames"
                     style="@style/TextAppearance.Material3.LabelLarge"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/statistics_puzzles_started"
+                    android:text="@string/statistics_puzzles_played"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintBottom_toBottomOf="@id/guideLinePuzzleNumbers"

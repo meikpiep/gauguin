@@ -96,7 +96,7 @@ class StatisticsActivity : AppCompatActivity() {
                             binding.noStatisticsAvailableYetCardView.visibility = View.VISIBLE
                             binding.longeststreak.text = "0"
                             binding.solvedstreak.text = "0"
-                            binding.startedstat.text = "0"
+                            binding.playedstat.text = "0"
                             binding.solvedstat.text = "0"
                         }
 
@@ -165,7 +165,7 @@ class StatisticsActivity : AppCompatActivity() {
     private fun updateHistoryView(view: HistoryView) {
         binding.longeststreak.text = view.longestStreak().toString()
         binding.solvedstreak.text = view.currentStreak().toString()
-        binding.startedstat.text = view.playedGrids().toString()
+        binding.playedstat.text = view.playedGrids().toString()
         binding.solvedstat.text = view.numberOfSolvedGrids().toString()
     }
 

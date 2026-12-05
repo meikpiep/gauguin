@@ -42,6 +42,7 @@
     <string name="fast_finishing_mode_deactivate_fast_finishing_mode_button">Close</string>
     <string name="statistics_title">Statistics</string>
     <string name="statistics_puzzles_started">Puzzles started</string>
+    <string name="statistics_puzzles_played">Puzzles played</string>
     <string name="statistics_puzzles_hinted">Puzzles hinted</string>
     <string name="statistics_puzzles_solved">Puzzles solved</string>
     <string name="statistics_puzzles_solved_current_streak">Current streak</string>
