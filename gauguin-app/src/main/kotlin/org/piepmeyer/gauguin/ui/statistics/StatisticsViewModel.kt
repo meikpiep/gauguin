@@ -56,4 +56,8 @@ class StatisticsViewModel(
             mutableHistoryState.value = HistoryState.HistoryLoaded(historyState.history, historyState.history)
         }
     }
+
+    fun resetHistory() {
+        mutableHistoryState.value = HistoryState.HistoryEmpty()
+    }
 }

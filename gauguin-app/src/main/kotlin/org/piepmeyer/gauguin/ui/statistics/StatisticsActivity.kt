@@ -178,8 +178,7 @@ class StatisticsActivity : AppCompatActivity() {
             ) { dialog: DialogInterface, _: Int -> dialog.cancel() }
             .setPositiveButton(R.string.statistics_dialog_reset_statistics_ok_button) { _: DialogInterface?, _: Int ->
                 run {
-                    statisticsManager.clearStatistics()
-                    // updateViews()
+                    viewModel.resetHistory()
                 }
             }.show()
     }
