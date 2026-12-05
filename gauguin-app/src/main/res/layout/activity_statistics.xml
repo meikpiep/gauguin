@@ -24,7 +24,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             style="@style/Widget.Material3.Chip.Filter"
-            android:text="@string/game_setting_operations_all"/>
+            android:text="@string/statistics_grid_size_filter_all_sizes"/>
 
     </com.google.android.material.chip.ChipGroup>
 

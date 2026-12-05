@@ -63,6 +63,8 @@ class StatisticsActivity : AppCompatActivity() {
             viewModel.viewAllSizes()
         }
 
+        binding.chipSizesAll.isChecked = true
+
         scatterPlotDiagramFragment = StatisticsScatterPlotDiagramFragment()
         difficultyDiagramFragment = StatisticsDifficultyDiagramFragment()
         durationDiagramFragment = StatisticsDurationDiagramFragment()
