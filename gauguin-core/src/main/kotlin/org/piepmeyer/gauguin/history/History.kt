@@ -38,8 +38,6 @@ sealed class HistoryEvent(
 @Serializable
 @OptIn(ExperimentalSerializationApi::class)
 data class GridHistoryInfo(
-    @EncodeDefault
-    val version: Int = 1,
     val startedAt: Long,
     val endedAt: Long,
     val size: GridSize,
@@ -50,6 +48,9 @@ data class GridHistoryInfo(
     val numberOfMistakes: Int,
     val numberOfSolvedCells: Int,
 ) {
+    @EncodeDefault
+    val version: Int = 1
+
     companion object {
         fun of(grid: Grid): GridHistoryInfo =
             GridHistoryInfo(

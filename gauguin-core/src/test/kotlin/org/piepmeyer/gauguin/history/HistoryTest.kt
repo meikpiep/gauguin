@@ -121,4 +121,4 @@ private fun historyInfo(
     size: GridSize = GridSize(3, 3),
     optionsVariant: SavedGameOptionsVariant =
         SavedGameOptionsVariant.fromOptionsVariant(GameOptionsVariant.createClassic()),
-): GridHistoryInfo = GridHistoryInfo(0, 0, size, optionsVariant, difficulty, duration)
+): GridHistoryInfo = GridHistoryInfo(0, 0, size, optionsVariant, difficulty, duration, false, 0, 0)
