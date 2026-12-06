@@ -67,6 +67,6 @@ class CoreModule(
                 )
             }
             single { GameDifficultyRatingService() }
-            single { HistoryService() }
+            single { HistoryService(filesDir, get()) }
         }
 }

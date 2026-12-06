@@ -23,16 +23,22 @@ class History(
 }
 
 @Serializable
-sealed class HistoryEvent(
-    open val gridInfo: GridHistoryInfo,
-) {
+sealed class HistoryEvent {
+    abstract val gridInfo: GridHistoryInfo
+
+    @Serializable
     class GridSolved(
         override val gridInfo: GridHistoryInfo,
-    ) : HistoryEvent(gridInfo)
+    ) : HistoryEvent() {
+        constructor(grid: Grid) : this(GridHistoryInfo.of(grid))
+    }
 
+    @Serializable
     class GridUnsolved(
         override val gridInfo: GridHistoryInfo,
-    ) : HistoryEvent(gridInfo)
+    ) : HistoryEvent() {
+        constructor(grid: Grid) : this(GridHistoryInfo.of(grid))
+    }
 }
 
 @Serializable
