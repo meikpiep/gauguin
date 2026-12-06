@@ -1,5 +1,7 @@
 package org.piepmeyer.gauguin.history
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import org.piepmeyer.gauguin.difficulty.ensureDifficultyCalculated
 import org.piepmeyer.gauguin.game.save.SavedGameOptionsVariant
@@ -34,7 +36,10 @@ sealed class HistoryEvent(
 }
 
 @Serializable
+@OptIn(ExperimentalSerializationApi::class)
 data class GridHistoryInfo(
+    @EncodeDefault
+    val version: Int = 1,
     val startedAt: Long,
     val endedAt: Long,
     val size: GridSize,

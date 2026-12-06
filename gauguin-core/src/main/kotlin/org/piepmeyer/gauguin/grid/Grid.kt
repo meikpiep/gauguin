@@ -74,6 +74,8 @@ class Grid(
 
     fun isSolved(): Boolean = !cells.any { !it.isUserValueCorrect }
 
+    fun numberOfSolvedCells(): Int = cells.count { it.isUserValueSet && it.isUserValueCorrect }
+
     fun numberOfMistakes(): Int {
         logger.trace { "Calculating number of mistakes of:" }
         logger.trace { detailedToString() }
