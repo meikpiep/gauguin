@@ -12,9 +12,9 @@ import org.piepmeyer.gauguin.history.HistoryService
 import org.piepmeyer.gauguin.history.HistoryView
 
 sealed class HistoryState {
-    class HistoryLoading : HistoryState()
+    data object HistoryLoading : HistoryState()
 
-    class HistoryEmpty : HistoryState()
+    data object HistoryEmpty : HistoryState()
 
     class HistoryLoaded(
         val history: History,
@@ -26,7 +26,7 @@ class StatisticsViewModel(
     @InjectedParam val historyService: HistoryService,
 ) : ViewModel(),
     KoinComponent {
-    private val mutableHistoryState = MutableStateFlow<HistoryState>(HistoryState.HistoryLoading())
+    private val mutableHistoryState = MutableStateFlow<HistoryState>(HistoryState.HistoryLoading)
 
     val historyState: StateFlow<HistoryState> = mutableHistoryState.asStateFlow()
 
@@ -35,7 +35,7 @@ class StatisticsViewModel(
 
         mutableHistoryState.value =
             if (history.events.isEmpty()) {
-                HistoryState.HistoryEmpty()
+                HistoryState.HistoryEmpty
             } else {
                 HistoryState.HistoryLoaded(history, history)
             }
@@ -58,6 +58,6 @@ class StatisticsViewModel(
     }
 
     fun resetHistory() {
-        mutableHistoryState.value = HistoryState.HistoryEmpty()
+        mutableHistoryState.value = HistoryState.HistoryEmpty
     }
 }
