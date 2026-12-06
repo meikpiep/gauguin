@@ -46,6 +46,9 @@ data class GridHistoryInfo(
     val optionsVariant: SavedGameOptionsVariant,
     val classicDifficulty: Double,
     val duration: Duration,
+    val isCheated: Boolean,
+    val numberOfMistakes: Int,
+    val numberOfSolvedCells: Int,
 ) {
     companion object {
         fun of(grid: Grid): GridHistoryInfo =
@@ -56,6 +59,9 @@ data class GridHistoryInfo(
                 optionsVariant = SavedGameOptionsVariant.fromOptionsVariant(grid.options),
                 classicDifficulty = grid.ensureDifficultyCalculated(),
                 duration = grid.playTime,
+                isCheated = grid.isCheated(),
+                numberOfMistakes = grid.numberOfMistakes(),
+                numberOfSolvedCells = grid.numberOfSolvedCells(),
             )
     }
 }
