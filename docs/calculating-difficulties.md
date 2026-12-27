@@ -3,7 +3,7 @@
 For a game variant to get a difficulty rating, the following things happen:
 * 1,000 games get created with a unique solution each.
 * For each of these games, the difficulty gets calculated.
-* The 1,000 difficulties get sorted and the difficulty ratings, 0 being the most easy one and 999 the most difficult one.
+* The 1,000 difficulties get sorted and the difficulty ratings, 0 being the easiest one and 999 the most difficult one.
 * The ratings are applied as follows:
   * 1/3 of the games are considered 'easy', 1/3 'medium' and 1/3 'hard'
   * the upper and lower 5% are considered 'very easy' and 'very hard'
