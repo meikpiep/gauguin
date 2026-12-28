@@ -5,7 +5,7 @@ import org.piepmeyer.gauguin.grid.GridCell
 
 class GridLines(
     lines: Set<GridLine>,
-) : HashSet<GridLine>(lines.size) {
+) : LinkedHashSet<GridLine>(lines.size) {
     private val cells: Set<GridCell> by lazy {
         flatMap { it.cells() }.toSet()
     }
