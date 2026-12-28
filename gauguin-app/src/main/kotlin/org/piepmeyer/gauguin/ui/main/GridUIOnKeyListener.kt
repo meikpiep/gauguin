@@ -26,17 +26,19 @@ class GridUIOnKeyListener(
             (event.keyCode == KeyEvent.KEYCODE_0 || event.number != '0') && event.number.isDigit() -> {
                 val number = event.number.digitToInt()
 
-                if (event.isMetaPressed || event.isShiftPressed) {
-                    game.enterNumber(number)
-                    game.gridUI.invalidate()
-
-                    return true
-                } else if (game.grid.variant.possibleDigits
+                if (game.grid.variant.possibleDigits
                         .contains(number)
                 ) {
-                    game.enterPossibleNumber(number)
+                    if (event.isMetaPressed || event.isShiftPressed) {
+                        game.enterNumber(number)
+                        game.gridUI.invalidate()
 
-                    return true
+                        return true
+                    } else {
+                        game.enterPossibleNumber(number)
+
+                        return true
+                    }
                 }
             }
 
