@@ -7,8 +7,6 @@ import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
 import io.mockk.runs
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
 import org.piepmeyer.gauguin.creation.GridBuilder
 import org.piepmeyer.gauguin.creation.cage.GridCageType
 import org.piepmeyer.gauguin.preferences.ApplicationPreferences
@@ -29,13 +27,9 @@ class GameTest :
 
                 game.grid.cells.forEach { it.userValue shouldBe null }
                 game.grid.cells.forEach { it.possibles.shouldBeEmpty() }
-
-                stopKoin()
             }
 
             test("restart game clears last modified flags of all cells") {
-                startKoin { }
-
                 val preferences =
                     mockk<ApplicationPreferences> {
                         every { showDupedDigits() } returns true
