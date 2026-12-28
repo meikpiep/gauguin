@@ -96,6 +96,7 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-DEBUG"
             resValue("bool", "debuggable", "true")
+            enableUnitTestCoverage = true
         }
     }
 
@@ -189,5 +190,9 @@ dependencies {
 sonarqube {
     properties {
         property("sonar.androidLint.reportPaths", "$projectDir/build/reports/lint-results-debug.xml")
+        property(
+            "sonar.coverage.jacoco.xmlReportPaths",
+            "$projectDir/build/reports/coverage/test/debug/**/*.xml",
+        )
     }
 }
