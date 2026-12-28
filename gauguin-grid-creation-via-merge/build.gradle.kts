@@ -21,13 +21,6 @@ tasks {
 }
 
 tasks.jacocoTestReport {
-    reports {
-        xml.required.set(true)
-        csv.required.set(false)
-    }
-}
-
-tasks.jacocoTestReport {
     dependsOn("test", "integrationTest")
     executionData.from(
         layout.buildDirectory.file("jacoco/integrationTest.exec"),
