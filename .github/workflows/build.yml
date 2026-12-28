@@ -35,7 +35,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
         run: |
-          ./gradlew build test jacocoTestReport --stacktrace --no-configuration-cache -Pbuildserver
+          ./gradlew build test jacocoTestReport :gauguin-app:createDebugUnitTestCoverageReport --stacktrace --no-configuration-cache -Pbuildserver
       - name: Sonar
         continue-on-error: true
         env:
