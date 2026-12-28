@@ -27,6 +27,17 @@ tasks.jacocoTestReport {
     }
 }
 
+tasks.jacocoTestReport {
+    dependsOn("test", "integrationTest")
+    executionData.from(
+        layout.buildDirectory.file("jacoco/integrationTest.exec"),
+    )
+    reports {
+        xml.required.set(true)
+        csv.required.set(false)
+    }
+}
+
 dependencies {
     api(libs.androidx.annotation)
     implementation(libs.kotlin.coroutines.core)
