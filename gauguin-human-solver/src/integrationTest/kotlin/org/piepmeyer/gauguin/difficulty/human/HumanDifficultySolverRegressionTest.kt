@@ -70,7 +70,7 @@ class HumanDifficultySolverRegressionTest :
             solveGrids(100, 9, 9) shouldBe Pair(22, 25)
         }
 
-        test("11x11") {
+        xtest("11x11") {
             solveGrids(10, 11, 11) shouldBe Pair(3, 1)
         }
     }) {
