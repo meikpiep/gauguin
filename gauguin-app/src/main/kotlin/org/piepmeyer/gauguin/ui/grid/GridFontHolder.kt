@@ -5,7 +5,7 @@ import android.graphics.Typeface
 import androidx.core.content.res.ResourcesCompat
 import org.piepmeyer.gauguin.R
 
-class GridFontHolder(
+class GridFontHolder private constructor(
     context: Context,
 ) {
     val fontPossibles: Typeface
@@ -34,5 +34,11 @@ class GridFontHolder(
             fontValue = checkNotNull(ResourcesCompat.getFont(context, R.font.inter_regular))
             fontCageText = checkNotNull(ResourcesCompat.getFont(context, R.font.inter_semibold))
         }
+    }
+
+    companion object {
+        private var instance: GridFontHolder? = null
+
+        fun get(context: Context): GridFontHolder = instance ?: GridFontHolder(context).also { instance = it }
     }
 }

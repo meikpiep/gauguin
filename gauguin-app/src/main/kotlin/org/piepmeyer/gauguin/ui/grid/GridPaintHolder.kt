@@ -50,7 +50,7 @@ class GridPaintHolder(
     private val previewTextPaint: Paint = Paint()
 
     init {
-        val fontHolder = GridFontHolder(context)
+        val fontHolder = GridFontHolder.get(context)
         val semiTransparentErrorBackgroundColor =
             MaterialColors.compositeARGBWithAlpha(
                 getColor(
