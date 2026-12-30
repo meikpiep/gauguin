@@ -22,9 +22,9 @@ class NakedTriple : HumanSolverStrategy {
                 val relevantCells = lineCells.filter { !it.isUserValueSet && it.possibles.size <= 3 }
 
                 if (relevantCells.size >= 3) {
-                    relevantCells.forEach { cellOne ->
-                        (relevantCells - cellOne).forEach { cellTwo ->
-                            (relevantCells - cellOne - cellTwo).forEach { cellThree ->
+                    relevantCells.forEachIndexed { one, cellOne ->
+                        relevantCells.drop(one + 1).forEachIndexed { two, cellTwo ->
+                            relevantCells.drop(one + two + 2).forEach { cellThree ->
                                 val possibles = cellOne.possibles + cellTwo.possibles + cellThree.possibles
 
                                 if (possibles.size == 3) {

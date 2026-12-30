@@ -23,10 +23,10 @@ class NakedQuartet : HumanSolverStrategy {
                     lineCells.filter { !it.isUserValueSet && it.possibles.size <= 4 }
 
                 if (relevantCells.size >= 4) {
-                    relevantCells.forEach { cellOne ->
-                        (relevantCells - cellOne).forEach { cellTwo ->
-                            (relevantCells - cellOne - cellTwo).forEach { cellThree ->
-                                (relevantCells - cellOne - cellTwo - cellThree).forEach { cellFour ->
+                    relevantCells.forEachIndexed { one, cellOne ->
+                        relevantCells.drop(one + 1).forEachIndexed { two, cellTwo ->
+                            relevantCells.drop(one + two + 2).forEachIndexed { three, cellThree ->
+                                relevantCells.drop(one + two + three + 3).forEach { cellFour ->
                                     val possibles =
                                         cellOne.possibles + cellTwo.possibles + cellThree.possibles + cellFour.possibles
 
