@@ -9,7 +9,7 @@ class MultiplicationNonZeroCreator(
     private val numberOfCells: Int,
 ) {
     private var numbers: IntArray = IntArray(numberOfCells)
-    private var combinations = emptySet<IntArray>()
+    private val combinations = mutableSetOf<IntArray>()
 
     fun create(): Set<IntArray> {
         fillCombinations(targetValue, numberOfCells)
