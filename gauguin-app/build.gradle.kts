@@ -157,6 +157,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.androidx.preference)
     implementation(libs.androidx.recyclerview)
+    implementation(libs.androidx.tracing)
     implementation(libs.androidx.transition)
     implementation(libs.androidx.window)
     implementation(libs.androidx.window.core)

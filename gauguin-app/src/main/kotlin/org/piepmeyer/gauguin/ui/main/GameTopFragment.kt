@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.tracing.trace
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -134,7 +135,10 @@ class GameTopFragment :
 
     private fun freshGridWasCreated() {
         requireActivity().runOnUiThread {
-            val rating = difficultyService.difficultyRating(game.grid.variant)
+            val rating =
+                trace("Gauguin: Loading difficulties") {
+                    difficultyService.difficultyRating(game.grid.variant)
+                }
             val difficultyType = difficultyService.difficultyOfGrid(game.grid)
 
             game.grid.ensureDifficultyCalculated()

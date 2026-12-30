@@ -3,6 +3,7 @@ package org.piepmeyer.gauguin
 import HumanSolverModule
 import android.app.Application
 import android.content.Context
+import androidx.tracing.trace
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.color.DynamicColorsOptions
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -42,53 +43,57 @@ class MainApplication : Application() {
         val applicationScope = CoroutineScope(SupervisorJob())
 
         val initialGrid =
-            runBlocking {
-                val jobs = mutableListOf<Job>()
+            trace("Gauguin: Load grid") {
+                runBlocking {
+                    val jobs = mutableListOf<Job>()
 
-                jobs +=
-                    launch {
-                        val preferenceMigrations = ApplicationPreferencesMigrations(applicationPreferences)
-                        preferenceMigrations.migrateThemeToNightModeIfNecessary()
-                        preferenceMigrations.migrateDifficultySettingIfNecessary()
+                    jobs +=
+                        launch {
+                            val preferenceMigrations = ApplicationPreferencesMigrations(applicationPreferences)
+                            preferenceMigrations.migrateThemeToNightModeIfNecessary()
+                            preferenceMigrations.migrateDifficultySettingIfNecessary()
 
-                        applicationPreferences.migrateGridSizeFromTwoToThree()
-                    }
+                            applicationPreferences.migrateGridSizeFromTwoToThree()
+                        }
 
-                jobs +=
-                    launch {
-                        enableDynamicColors()
-                    }
+                    jobs +=
+                        launch {
+                            enableDynamicColors()
+                        }
 
-                val deferredGrid =
-                    async {
-                        InitialGridLoader(filesDir).initialGrid()
-                    }
+                    val deferredGrid =
+                        async {
+                            InitialGridLoader(filesDir).initialGrid()
+                        }
 
-                jobs.joinAll()
+                    jobs.joinAll()
 
-                deferredGrid.await()
+                    deferredGrid.await()
+                }
             }
 
-        startKoin {
-            allowOverride(true)
-            androidLogger()
-            androidContext(this@MainApplication)
+        trace("Gauguin: Koin") {
+            startKoin {
+                allowOverride(true)
+                androidLogger()
+                androidContext(this@MainApplication)
 
-            val appModule = AppModule(applicationPreferences, applicationScope).module()
+                val appModule = AppModule(applicationPreferences, applicationScope).module()
 
-            val listOfModules =
-                mutableListOf(
-                    CoreModule(filesDir, initialGrid, applicationScope).module(),
-                    HumanSolverModule().module(),
-                    GridCreationViaMergeModule().module(),
-                    appModule,
-                )
+                val listOfModules =
+                    mutableListOf(
+                        CoreModule(filesDir, initialGrid, applicationScope).module(),
+                        HumanSolverModule().module(),
+                        GridCreationViaMergeModule().module(),
+                        appModule,
+                    )
 
-            overrideTestModule?.let {
-                listOfModules += it
+                overrideTestModule?.let {
+                    listOfModules += it
+                }
+
+                modules(listOfModules)
             }
-
-            modules(listOfModules)
         }
 
         applicationScope.launch(Dispatchers.Default) {
