@@ -69,10 +69,10 @@ class LoadGameListAdapter(
             return
         }
         val grid = holder.gridUI.grid
-        holder.gridUI.updateTheme()
         for (cell in grid.cells) {
             cell.isSelected = false
         }
+        holder.gridUI.invalidate()
         holder.duration.text = Utils.displayableGameDuration(grid.playTime)
 
         grid.description?.let {
