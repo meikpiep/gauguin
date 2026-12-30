@@ -17,6 +17,13 @@ class PairOfPossiblesExhaustingTwoLines : HumanSolverStrategy {
     ): HumanSolverStrategyResult {
         val lines = cache.adjacentlines(2)
 
+        val digits = grid.variant.possibleDigits.toList()
+
+        val combinations =
+            digits.flatMapIndexed { index, firstPossible ->
+                digits.drop(index + 1).map { setOf(it, firstPossible) }
+            }
+
         lines.forEach { dualLines ->
 
             val (cagesIntersectingWithLines, possiblesInLines) =
@@ -24,11 +31,6 @@ class PairOfPossiblesExhaustingTwoLines : HumanSolverStrategy {
                     dualLines,
                     cache,
                 )
-
-            val combinations =
-                grid.variant.possibleDigits.flatMap { firstPossible ->
-                    (grid.variant.possibleDigits - firstPossible).map { setOf(it, firstPossible) }
-                }
 
             combinations.forEach { combinationOfPossibles ->
                 val cageMinimumOccurences =
