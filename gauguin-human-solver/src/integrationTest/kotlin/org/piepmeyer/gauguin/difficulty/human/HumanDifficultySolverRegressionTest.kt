@@ -42,6 +42,18 @@ class HumanDifficultySolverRegressionTest :
                 Pair(0, 133)
         }
 
+        test("4x4 with invisible operators") {
+            solveGrids(
+                10_000,
+                4,
+                4,
+                GameOptionsVariant.createClassic().copy(
+                    showOperators = false,
+                ),
+            ) shouldBe
+                Pair(0, 119)
+        }
+
         test("5x5") {
             solveGrids(10_000, 5, 5) shouldBe Pair(0, 55)
         }

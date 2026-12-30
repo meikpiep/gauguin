@@ -57,9 +57,7 @@ object StaticSumUtils {
         cage: GridCage,
         cache: HumanSolverCache,
     ): Boolean {
-        if ((cage.cageType == GridCageType.SINGLE && cage.action == GridCageAction.ACTION_NONE) ||
-            cage.action == GridCageAction.ACTION_ADD
-        ) {
+        if (cage.cageType == GridCageType.SINGLE && cage.action == GridCageAction.ACTION_NONE) {
             return true
         }
 
