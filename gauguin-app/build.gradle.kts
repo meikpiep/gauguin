@@ -98,6 +98,12 @@ android {
             resValue("bool", "debuggable", "true")
             enableUnitTestCoverage = true
         }
+
+        create("benchmark") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".benchmark"
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
 
     buildFeatures {
