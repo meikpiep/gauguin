@@ -1,11 +1,13 @@
 package org.piepmeyer.gauguin.ui.main
 
 import android.content.Intent
+import android.os.Looper
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.net.toUri
+import androidx.core.view.doOnPreDraw
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.commit
 import com.mikepenz.materialdrawer.holder.StringHolder
@@ -92,7 +94,47 @@ class MainNavigationViewService(
             iconRes = R.drawable.outline_bug_report_24
         }
 
+    private var drawerIsBuilt = false
+
     fun initialize() {
+        /*
+         * Avoid dragging the menu. This would potentially interfere with the user interacting with
+         * the grid view.
+         */
+        binding.container.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+
+        binding.mainBottomAppBar.setOnMenuItemClickListener(
+            BottomAppBarItemClickListener(binding.mainBottomAppBar.context, viewModel),
+        )
+        binding.mainBottomAppBar.setNavigationOnClickListener {
+            buildDrawerIfNecessary()
+            binding.container.open()
+        }
+
+        if (isShowingThemeChooser) {
+            buildDrawerIfNecessary()
+            binding.container.open()
+            showThemeShowerBalloon()
+        } else {
+            buildDrawerAfterFirstFrame()
+        }
+    }
+
+    private fun buildDrawerAfterFirstFrame() {
+        binding.root.doOnPreDraw {
+            Looper.myQueue().addIdleHandler {
+                if (!mainActivity.isDestroyed) buildDrawerIfNecessary()
+
+                false
+            }
+        }
+    }
+
+    private fun buildDrawerIfNecessary() {
+        if (drawerIsBuilt) return
+
+        drawerIsBuilt = true
+
         val savedGamesListener =
             SavedGamesListener {
                 val countOfSavedGames = savedGamesService.countOfSavedGames()
@@ -150,26 +192,10 @@ class MainNavigationViewService(
 
         header.findViewById<TextView>(R.id.navigation_drawer_app_version).text = MainApplication.versionName(mainActivity.baseContext)
 
-        /*
-         * Avoid dragging the menu. This would potentially interfere with the user interacting with
-         * the grid view.
-         */
-        binding.container.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
-
         binding.mainNavigationView.onDrawerItemClickListener = createDrawerClickListener()
-
-        binding.mainBottomAppBar.setOnMenuItemClickListener(
-            BottomAppBarItemClickListener(binding.mainBottomAppBar.context, viewModel),
-        )
-        binding.mainBottomAppBar.setNavigationOnClickListener { binding.container.open() }
 
         binding.mainNavigationView.findViewById<Button>(R.id.navigation_drawer_choose_theme).setOnClickListener {
             binding.container.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
-            showThemeShowerBalloon()
-        }
-
-        if (isShowingThemeChooser) {
-            binding.container.open()
             showThemeShowerBalloon()
         }
     }

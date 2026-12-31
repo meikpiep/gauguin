@@ -22,6 +22,7 @@ import org.koin.core.module.Module
 import org.piepmeyer.gauguin.calculation.GridCalculationService
 import org.piepmeyer.gauguin.creation.GridCalculatorFactory
 import org.piepmeyer.gauguin.creation.GridCreationViaMergeModule
+import org.piepmeyer.gauguin.difficulty.GameDifficultyRatingService
 import org.piepmeyer.gauguin.game.save.SavedGamesService
 import org.piepmeyer.gauguin.preferences.ApplicationPreferencesImpl
 import org.piepmeyer.gauguin.preferences.ApplicationPreferencesMigrations
@@ -88,6 +89,10 @@ class MainApplication : Application() {
             }
 
             modules(listOfModules)
+        }
+
+        applicationScope.launch(Dispatchers.Default) {
+            get<GameDifficultyRatingService>()
         }
 
         GridCalculatorFactory.alwaysUseNewAlgorithm = applicationPreferences.mergingCageAlgorithm
